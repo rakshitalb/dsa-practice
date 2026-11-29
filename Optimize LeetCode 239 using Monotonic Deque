@@ -1,0 +1,32 @@
+from collections import deque
+
+class Solution:
+    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:
+        q = deque()
+        l = 0
+        result = []
+
+        for r in range(len(nums)):
+
+            # Remove indices outside the current window
+            while q and q[0] < l:
+                q.popleft()
+
+            # Maintain decreasing order in the deque
+            while q and nums[q[-1]] < nums[r]:
+                q.pop()
+
+            q.append(r)
+
+            # Shrink the window if its size exceeds k
+            while r - l + 1 > k:
+                l += 1
+
+                while q and q[0] < l:
+                    q.popleft()
+
+            # Store maximum when window size becomes k
+            if r - l + 1 == k:
+                result.append(nums[q[0]])
+
+        return result
