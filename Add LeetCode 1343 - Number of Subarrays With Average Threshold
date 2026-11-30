@@ -1,0 +1,17 @@
+class Solution:
+    def numOfSubarrays(self, arr: list[int], k: int, threshold: int) -> int:
+        l = 0
+        a = 0
+        c = 0
+
+        for r in range(len(arr)):
+            c += arr[r]
+
+            while r - l + 1 > k:
+                c -= arr[l]
+                l += 1
+
+            if r - l + 1 == k and c / k >= threshold:
+                a += 1
+
+        return a
