@@ -1,0 +1,21 @@
+class Solution:
+    def getAverages(self, nums: list[int], k: int) -> list[int]:
+        n = len(nums)
+        ans = [-1] * n
+
+        window = 2 * k + 1
+
+        if n < window:
+            return ans
+
+        s = sum(nums[:window])
+
+        ans[k] = s // window
+
+        for i in range(window, n):
+            s += nums[i]
+            s -= nums[i - window]
+
+            ans[i - k] = s // window
+
+        return ans
