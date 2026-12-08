@@ -1,0 +1,19 @@
+class Solution:
+    def maxScore(self, cardPoints: list[int], k: int) -> int:
+        n = len(cardPoints)
+
+        total = sum(cardPoints)
+        if k == n:
+            return total
+
+        window = n - k
+        current = sum(cardPoints[:window])
+        minimum = current
+
+        for r in range(window, n):
+            current += cardPoints[r]
+            current -= cardPoints[r - window]
+
+            minimum = min(minimum, current)
+
+        return total - minimum
