@@ -1,0 +1,32 @@
+from collections import deque
+
+class Solution:
+    def continuousSubarrays(self, nums: list[int]) -> int:
+        max_d = deque()
+        min_d = deque()
+
+        l = 0
+        count = 0
+
+        for r in range(len(nums)):
+
+            while max_d and nums[max_d[-1]] < nums[r]:
+                max_d.pop()
+            max_d.append(r)
+
+            while min_d and nums[min_d[-1]] > nums[r]:
+                min_d.pop()
+            min_d.append(r)
+
+            while nums[max_d[0]] - nums[min_d[0]] > 2:
+                l += 1
+
+                if max_d[0] < l:
+                    max_d.popleft()
+
+                if min_d[0] < l:
+                    min_d.popleft()
+
+            count += r - l + 1
+
+        return count
