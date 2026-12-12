@@ -1,0 +1,21 @@
+class Solution:
+    def countCompleteSubstrings(self, word: str, k: int) -> int:
+        ans = 0
+        n = len(word)
+
+        for i in range(n):
+            if i > 0 and abs(ord(word[i]) - ord(word[i - 1])) > 2:
+                continue
+
+            freq = {}
+
+            for j in range(i, n):
+                if j > i and abs(ord(word[j]) - ord(word[j - 1])) > 2:
+                    break
+
+                freq[word[j]] = freq.get(word[j], 0) + 1
+
+                if all(v == k for v in freq.values()):
+                    ans += 1
+
+        return ans
